@@ -94,7 +94,7 @@ holes are unplated (NPTH).
   (J9), under the left half of the Pololu and down to J8; +12 V pour from J10 to F8, C5/C6,
   D3 and the 12 V fuses.
 * **Bottom layer:** GND everywhere except the 54 V block (GND54).
-* **Pad connections:** power pads join the pours solidly (no thermal reliefs). Use a hot
+* **Pad connections:** through-hole pads join the pours with thermal reliefs (4 × 1.0 mm spokes; 1.8 mm on the J1/J10 and Pololu power pads), SMD pads solidly. Use a hot
   iron (≥ 60 W) for J*, F* and the Pololu wire links.
 
 ## Bill of materials

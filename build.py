@@ -231,9 +231,10 @@ zone("+5V", pcbnew.F_Cu, [(e, e), (XB, e), (XB, 40.0), (37.2, 40.0), (37.2, H - 
 zone("+12V", pcbnew.F_Cu, [(XB + 1.5, e), (W - e, e), (W - e, Fy + 3.0), (38.7, Fy + 3.0), (38.7, 41.5),
                           (XB + 1.5, 41.5)])
 # bottom: GND54 under the 54 V block, GND everywhere else (1.5 mm gap)
-zone("GND54", pcbnew.B_Cu, [(e, Y54), (X54, Y54), (X54, 71.5), (e, 71.5)])
+zone("GND54", pcbnew.B_Cu, [(e, Y54), (X54, Y54), (X54, 71.5), (e, 71.5)], clearance=0.6)
 zone("GND", pcbnew.B_Cu, [(e, e), (W - e, e), (W - e, H - e), (e, H - e), (e, 73.0), (X54 + 1.5, 73.0), (X54 + 1.5, Y54 - 1.5),
-                         (e, Y54 - 1.5)])
+                         (e, Y54 - 1.5)], clearance=0.6)
+# rev C (viability review R-m6): 0.6 mm pour-to-pad clearance on the bottom (IPC-2221 B2 for 54 V, uncoated)
 
 # thermal relief on through-hole pads (easier hand soldering on 2 oz copper); SMD pads stay solid.
 # 4 spokes x 1.0 mm of 2 oz copper: ~4 A each by IPC-2221 (10 C rise, long-trace basis), so >=8 A per pad
@@ -244,6 +245,12 @@ for z in b.Zones():
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
     z.SetThermalReliefGap(MM(0.5))
     z.SetThermalReliefSpokeWidth(MM(1.0))
+# rev C (viability review R-m3): pads next to a pour edge get only 2 spokes. The input and Pololu power
+# pads (up to ~8.3 A each) get 1.8 mm spokes, so 2 spokes still carry it and the relief stays.
+for fp_, pads in ((J1, None), (J10, None), (U2, [i + 1 for i, p in enumerate(POL) if p[4] >= 1.6])):
+    for pad in fp_.Pads():
+        if pads is None or int(pad.GetNumber()) in pads:
+            pad.SetLocalThermalSpokeWidthOverride(MM(1.8))
 
 # copper keep-out rings around the mounting holes: 9 mm dia (screw head / washer)
 for (hx, hy) in ((4, 4), (W - 4, 4), (4, H - 4.5), (W - 4, H - 4.5)):
@@ -309,7 +316,7 @@ for i, (netname, x, y, lab, ldx) in enumerate((
 
 # ======================= ID + URL =======================
 URL = "github.com/Gultak/homelab-power-supply"
-REV = "rev B 2026-12"
+REV = "rev C 2026-12"
 # top: three columns between the 54V input labels and the copper split (x 22-29.5, y 13-40)
 text("RACK POWER BOARD " + REV.rsplit(" ", 1)[0], 27.7, 26.4, 1.0, rot=90, bold=True)   # date on the back only
 text(URL.split("/", 2)[2], 26.0, 26.4, 1.0, rot=90)        # homelab-power-supply

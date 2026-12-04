@@ -169,14 +169,17 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
       v = 5.08 and v = 35.52.
 - **Thermal relief (2026-12-04, owner's rule):** all pours connect to through-hole pads with 4 spokes of
   1.0 mm, 0.5 mm gap (set in `build.py` after the zones); SMD pads stay solid. 1 mm of 2 oz copper is
-  about 4 A per spoke, so even 2 spokes cover the busiest pin (J10, ~8.3 A). Not in the boards ordered
-  before this date.
+  about 4 A per spoke. Pads at a pour edge get only 2 spokes (J1/J10 pin 1, the Pololu's large holes), so
+  since rev C the J1, J10 and Pololu large-hole pads have 1.8 mm spokes (pad override in `build.py`).
 - **Rev B additions (2026-12-04, owner's checklist):** 1.5 mm corner fillets; solder mask pulled back
   0.5 mm from the edge (F/B.Mask strokes along the outline) with copper-to-edge clearance raised to 0.8 mm;
   test points TP1 +54V (21, 18.5), TP2 GND54 (21, 24), TP3 +12V (64.5, 38.5), TP4 GND (69.5, 38.5),
-  TP5 +5V (34.2, 51.1, on the 5 V track); ID "RACK POWER BOARD rev B 2026-12" and the repo URL on both
+  TP5 +5V (34.2, 51.1, on the 5 V track); ID "RACK POWER BOARD rev B 2026-12" (rev C since the review) and the repo URL on both
   sides; PSU models next to the inputs. The board has no ESP, no Q1 and no vias, so the antenna,
   return-via and thermal-via rules don't apply. Bump `REV` in `build.py` for the next order.
+- **Rev C (2026-12-04, viability review fixes):** 1.8 mm thermal spokes on the J1/J10 and Pololu
+  large-hole power pads (R-m3), 0.6 mm pour-to-pad clearance on both bottom pours (R-m6, 54 V uncoated
+  per IPC-2221), ID "rev C". No PCB of rev B was ordered, so rev C is the first fab.
 - **Fab rules (2026-12-04, owner's request):** `rack-power-board.kicad_dru` is written by `build.py`
   through `pcbtools/dru.py` (agent-tools): the JLCPCB custom rules from
   [labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) (copied unchanged into
@@ -187,7 +190,7 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
   Library footprints stay untouched, so the TP1-TP5 silk circles keep KiCad's 0.14 mm to their pads
   (rule 0.15, warning only; editing them would trigger "footprint does not match library"). Exception: the front "54V1"/"54V2" labels stay 0.8 mm bold,
   because the gap between the J2/J3 outline and F3 is only 1.27 mm (the back has the full labels).
-  The top ID is now "RACK POWER BOARD rev B" plus the URL split over two lines (left of the 54 V
+  The top ID is now "RACK POWER BOARD rev C" plus the URL split over two lines (left of the 54 V
   pour split); the date stays on the back. J9's silk outline grew 0.25 mm per side to clear its MP pads.
 - **Zones:** +54V top (x < X54 = 28.8, y 14.1–44); +5V top; +12V top; GND54 bottom (x < 28.8,
   y 14.1–71.5); GND bottom everywhere else. 4.5 mm radius copper keep-out rings at the M3 holes.
@@ -229,7 +232,7 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
 - **LEDs at about 10 mA** (owner wanted them brighter). From 54 V that's 0.53 W in R1, hence a
   2512 1 W resistor.
 - **Pololu: mounted flat on 0.1" headers in the end rows plus solid wire links through the large
-  holes, no standoffs.** The owner's idea. The small pins can't carry 9 A, so the links carry the
+  holes, no standoffs.** The owner's idea. The small pins can't carry the 6 A, so the links carry the
   current. The 2.5–5 mm gap lets air under it. The M2 standoff holes and their keep-outs went with it.
 - **No stencil:** only R1–R3 are SMD; hand-solder them.
 
@@ -300,6 +303,25 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
 - Two contact types exist: closed-barrel (1332, for crimping) and open-barrel; take closed-barrel.
 - A generic crimper works poorly; a cheap PP15/30/45 ratchet crimper or soldering is fine.
 - One retainer plate holds a whole pair (two housings dovetailed together), not one plate per housing.
+
+## Viability review, December 2026
+
+Adversarial review of rev B (report: https://claude.ai/artifact/F4kJjvygqQsgub7dTq9AZV), verdict
+"build as is". Fixed in rev C: R-m3 spokes, R-m6 clearance, R-m4/R-m9 docs (5 V budget is **6 A**, about
+2.8 A from 12 V, 56 % of F8), R-m5 wire (the VH crimps take AWG 22–16, so AWG 16, not 1.5 mm²).
+Accepted / for the build:
+- **R-C1 cooling:** the LOP-300 needs 10.98 CFM for full power (25 A on 12 V; 15 A / 180 W by
+  convection). The 4 × 40 mm 5 V Noctua fans give about 10 CFM per PSU before case back-pressure, so
+  make the air pass through the PSUs and check their temperature at full load.
+- **R-M1:** J1 and J10 are the same 6-pin VH. A swapped cable puts 54 V on the 12 V rail, so keep the
+  cables too short to cross (planned) or pull a pin and block that cavity in the 54 V plug.
+- **R-m1:** a hard 54 V short may trip the PSU's hiccup (3 s) before F2/F3 open; the 218 curve puts a
+  2.5 A fuse at about 1 s at 8 A, so it should open first.
+- **R-m2:** the 5×20 218 fuses are 250 VAC only (no DC rating). Low risk, the LOP-300-54 limits a fault
+  to about 8.3 A. Optional: a 5×20 fuse with a DC rating of at least 63 V.
+- **R-m7 (optional):** no TVS on the 54 V outputs. **R-m8 (optional):** C5/C6 are 16 V on a rail whose
+  OVP may trip at up to 15.6 V; 20/25 V parts would add margin.
+- **R-m9:** the Dupont LED leads are not polarised: mark the + lead (pin 1, `+` on the silk).
 
 ## Open items
 
