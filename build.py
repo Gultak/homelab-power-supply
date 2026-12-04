@@ -7,6 +7,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "tools", "agent-tools"))   # git submodule Gultak/agent-tools
 from pcbtools.boardkit import BoardKit
+from pcbtools import dru
 OUT = os.path.join(HERE, "rack-power-board.kicad_pcb")
 OX, OY = 30.0, 30.0          # sheet offset
 W, H = 83.2, 80.0           # board size (mm)
@@ -18,6 +19,8 @@ ds.m_TrackMinWidth = MM(0.25)
 ds.m_MinClearance = MM(0.3)
 ds.m_CopperEdgeClearance = MM(0.8)   # > mask setback, so no bare copper at the edge
 k = BoardKit(b, OX, OY, lib="rack_power")
+FAB, OZ = "jlcpcb", 2          # JLCPCB, 2 oz outer copper: DRC rules (see FAB RULES below)
+k.silk_min = dru.SILK[FAB]      # silkscreen text >= 1.0 mm high, 0.15 mm stroke
 P, net = k.P, k.net
 
 
@@ -167,7 +170,7 @@ MX, MY = 15.28, 8.0
 J9 = custom_fp("J9", "Molex_8981_1x04_P5.08mm_Horizontal",
                [(i + 1, MX + 5.08 * i, MY, 3.0, 1.7) for i in range(4)]
                + [("MP", MX - 5.08, MY - 5.08, 3.0, 1.7), ("MP", MX + 15.24 + 5.08, MY - 5.08, 3.0, 1.7)],
-               outline=(MX - 6.6, 0.4, MX + 15.24 + 6.6, MY + 4.5), silk_label=(MX + 15.24 + 8.4, 2.0))
+               outline=(MX - 6.85, 0.4, MX + 15.24 + 6.85, MY + 4.5), silk_label=(MX + 15.24 + 8.4, 2.0))
 for i, nm in enumerate(("+5V", "GND", "GND", "+5V")):
     setnet(J9, i + 1, nm)
 setnet(J9, "MP", "GND")
@@ -258,28 +261,30 @@ for ref, x in JX.items():
 for ref, y in LY.items():
     lx = LX + 6.0
     text("+", lx, y, 0.9, bold=True); text("-", lx, y + 5.08, 0.9, bold=True)
-    text(JSHORT[ref], lx, y + 2.54, 0.8, rot=90, bold=True)
+    # 1.27 mm gap between the block outline and F3: 1.0 mm text doesn't fit, documented exception
+    # (the back side carries the full 1.0 mm label)
+    text(JSHORT[ref], lx, y + 2.54, 0.8, rot=90, bold=True, small_ok=True)
     text("+", lx, y, 1.0, layer=B, bold=True); text("-", lx, y + 5.08, 1.0, layer=B, bold=True)
     text(JVAL[ref], lx + 1.6, y + 2.54, 0.9, rot=90, layer=B, bold=True)
-for conn, labs, dx in ((J1, ("+54V", "+54V", "+54V", "GND", "GND", "GND"), 4.4),
-                       (J10, ("+12V", "+12V", "+12V", "GND", "GND", "GND"), -4.4)):
+for conn, labs, dx in ((J1, ("+54V", "+54V", "+54V", "GND", "GND", "GND"), 5.9),
+                       (J10, ("+12V", "+12V", "+12V", "GND", "GND", "GND"), -4.2)):
     for i, lab in enumerate(labs):
         q = padpos(conn, i + 1); text(lab, q[0] + dx, q[1], 0.8)
-text("54V IN", 14.0, 25.2, 1.1, rot=90, bold=True)
-text("from LOP-300-54", 16.0, 25.2, 0.8, rot=90)
+text("54V IN", 15.0, 25.2, 1.1, rot=90, bold=True)
+text("from LOP-300-54", 16.6, 25.2, 0.8, rot=90)
 text("12V IN", 76.6, 33.0, 0.9, bold=True)
 text("LOP-300-12", 66.0, 36.1, 0.8)
 
 refat(R1, 10.6, 40.5, 90); refat(D2, 6.6, 46.0, 90)
 text("+", 2.6, 44.6, 1.0, bold=True); text("54V", 2.4, 47.4, 0.8, rot=90)
-refat(R2, 50.0, 45.1); refat(D3, 55.8, 49.0)
-text("+", 54.5, 45.1, 1.0, bold=True); text("12V", 59.6, 47.0, 0.8)
+refat(R2, 50.0, 45.1); refat(D3, 55.8, 49.4)
+text("+", 54.5, 45.1, 1.0, bold=True); text("12V", 61.0, 47.0, 0.8)
 refat(R3, 37.5, 40.5, 90); refat(D4, 37.5, 46.4, 90)
 text("+", 33.6, 45.1, 1.0, bold=True); text("5V", 33.0, 48.2, 0.8, rot=90)
 for ref in ("F2", "F3"):
     text("2.5A", FX54[ref], Ft + 5.8, 1.0, rot=90); refat(F[ref], FX54[ref], Ft + 16.5, 90, 1.0)
 for ref, jref in (("F4", "J4"), ("F5", "J5"), ("F6", "J6"), ("F7", "J7")):
-    text("5A", C[jref], Fy + 4.2, 0.9); refat(F[ref], C[jref], Fy + 6.4, 90, 0.8)
+    text("5A", C[jref], Fy + 4.2, 0.9); refat(F[ref], C[jref], Fy + 6.9, 90, 0.8)
 text("5A", F8X - 5.0, 13.0, 0.9)
 refat(C5, 72.6, 42.6); refat(C6, 80.9, 52.6)
 # back-side title block: below the Pololu pads (they end at y ~29.4)
@@ -287,7 +292,7 @@ TY = 31.0
 text("RACK POWER BOARD", 51.0, TY, 1.6, layer=B, bold=True)
 text("12V + 54V in -> 12V x4 / 5V / 54V x2", 51.0, TY + 2.6, 1.0, layer=B)
 text("2 layers, 2oz Cu, 1.6mm", 51.0, TY + 4.6, 1.0, layer=B)
-text("F2/F3 2.5A T 5x20, F4-F8 ATM 5A", 51.0, TY + 6.6, 1.0, layer=B)
+text("F2/F3 2.5A T 5x20, F4-F8 ATM 5A", 49.8, TY + 6.6, 1.0, layer=B)
 
 # ======================= TEST POINTS =======================
 # bare 2 mm THT pads (probe or hook clip), one per rail; +5V sits on its 3 mm track and shares
@@ -305,10 +310,21 @@ for i, (netname, x, y, lab, ldx) in enumerate((
 # ======================= ID + URL =======================
 URL = "github.com/Gultak/homelab-power-supply"
 REV = "rev B 2026-12"
-text("RACK POWER BOARD " + REV, 25.6, 27.5, 0.8, rot=90, bold=True)
-text(URL, 23.6, 27.5, 0.8, rot=90)
+# top: three columns between the 54V input labels and the copper split (x 22-29.5, y 13-40)
+text("RACK POWER BOARD " + REV.rsplit(" ", 1)[0], 27.7, 26.4, 1.0, rot=90, bold=True)   # date on the back only
+text(URL.split("/", 2)[2], 26.0, 26.4, 1.0, rot=90)        # homelab-power-supply
+text("/".join(URL.split("/")[:2]) + "/", 24.4, 26.4, 1.0, rot=90)   # github.com/Gultak/
 text(REV, 51.0, TY + 8.6, 1.0, layer=B, bold=True)
 text(URL, 51.0, TY + 10.4, 0.9, layer=B)
+
+# ======================= FAB RULES =======================
+# JLCPCB rules from labtroll/KiCad-DesignRules + 2 oz outer copper (0.2 mm track/space) into the .kicad_dru,
+# plus this board's own 0.3 mm copper clearance (54 V; the fab rules alone would allow 0.127 mm track to track)
+dru.write(os.path.join(HERE, "rack-power-board.kicad_dru"), FAB, OZ, extra="""
+(rule "rack: 0.3 mm copper clearance (54 V)"
+  (condition "A.Net != B.Net")
+  (constraint clearance (min 0.3mm)))""")
+print("library silk texts raised to the fab minimum:", dru.fab_silk(b, FAB, keep=k.small_texts))
 
 b.Save(OUT)
 print("saved", OUT)

@@ -124,6 +124,7 @@ For part numbers, order status and DigiKey Ireland part numbers and prices, see 
 ## Files
 
 * `rack-power-board.kicad_pcb`: KiCad 9 board (board-only, nets assigned, no schematic).
+* `rack-power-board.kicad_dru`: custom DRC rules (JLCPCB 2 oz, from labtroll/KiCad-DesignRules), written by `build.py`.
 * `rack-power-board-gerbers.zip`: gerbers and drill files. Upload as-is to JLCPCB/PCBWay
   and pick 2 oz copper.
 * `docs/`: top and bottom renders, a top assembly PDF and the DRC report. The report has 0

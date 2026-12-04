@@ -68,8 +68,10 @@ left, paste this file (or a link to it) into the new chat.
   - R3 300 Ω 1206
 - **Pololu standoff holes:** removed. The 6 mm copper keep-outs around the former M2 holes are
   gone along with them.
-- **DRC:** 0 electrical violations, 0 unconnected. The only remaining items are silkscreen
-  overlaps and library notices.
+- **DRC:** 0 electrical violations, 0 unconnected, checked against the JLCPCB fab rules (see
+  "Fab rules" below). The only remaining items are silkscreen overlaps (footprint outlines over pads,
+  text near the edge), library notices, the test-point circles, and two 0.8 mm labels (front
+  "54V1"/"54V2", see below).
 
 ## Ordering and BOM
 
@@ -136,7 +138,7 @@ Changes to the tools themselves are made and pushed in Gultak/agent-tools first.
 
 ```bash
 python3 build.py          # writes rack-power-board.kicad_pcb (no zone fill)
-python3 post.py           # fills zones, runs DRC -> docs/drc-report.txt
+python3 post.py           # fills zones, runs DRC (with the .kicad_dru fab rules) -> docs/drc-report.txt
 tools/export.sh           # renders docs/top.png, docs/bottom.png, PDF, gerbers zip
 python3 tools/gen_bom.py  # BOM.md + digikey-bom.csv from tools/bom_data.py
 ```
@@ -175,6 +177,18 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
   TP5 +5V (34.2, 51.1, on the 5 V track); ID "RACK POWER BOARD rev B 2026-12" and the repo URL on both
   sides; PSU models next to the inputs. The board has no ESP, no Q1 and no vias, so the antenna,
   return-via and thermal-via rules don't apply. Bump `REV` in `build.py` for the next order.
+- **Fab rules (2026-12-04, owner's request):** `rack-power-board.kicad_dru` is written by `build.py`
+  through `pcbtools/dru.py` (agent-tools): the JLCPCB custom rules from
+  [labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) (copied unchanged into
+  agent-tools `drc/`), plus 2 oz outer copper (JLCPCB: track width and spacing >= 0.2 mm) and this
+  board's own 0.3 mm copper clearance (the fab's 0.127 mm track-to-track rule would otherwise override
+  the net class). KiCad and `post.py` pick the file up automatically. Silkscreen follows the fab minimum
+  (1.0 mm high, 0.15 mm stroke) through `k.silk_min`; `dru.fab_silk()` raises any library text.
+  Library footprints stay untouched, so the TP1-TP5 silk circles keep KiCad's 0.14 mm to their pads
+  (rule 0.15, warning only; editing them would trigger "footprint does not match library"). Exception: the front "54V1"/"54V2" labels stay 0.8 mm bold,
+  because the gap between the J2/J3 outline and F3 is only 1.27 mm (the back has the full labels).
+  The top ID is now "RACK POWER BOARD rev B" plus the URL split over two lines (left of the 54 V
+  pour split); the date stays on the back. J9's silk outline grew 0.25 mm per side to clear its MP pads.
 - **Zones:** +54V top (x < X54 = 28.8, y 14.1–44); +5V top; +12V top; GND54 bottom (x < 28.8,
   y 14.1–71.5); GND bottom everywhere else. 4.5 mm radius copper keep-out rings at the M3 holes.
 
