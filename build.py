@@ -16,7 +16,7 @@ b.SetCopperLayerCount(2)
 ds = b.GetDesignSettings()
 ds.m_TrackMinWidth = MM(0.25)
 ds.m_MinClearance = MM(0.3)
-ds.m_CopperEdgeClearance = MM(0.5)
+ds.m_CopperEdgeClearance = MM(0.8)   # > mask setback, so no bare copper at the edge
 k = BoardKit(b, OX, OY, lib="rack_power")
 P, net = k.P, k.net
 
@@ -27,7 +27,30 @@ nc.SetClearance(MM(0.3))
 nc.SetTrackWidth(MM(0.5))
 
 # ---------- outline ----------
-k.outline(W, H, 0.1)
+RF = 1.5                     # corner fillet radius (mm)
+MASK_SETBACK = 0.5           # solder mask pulled back from the board edge (no chipping when routed)
+
+
+def rounded_rect(layer, w, h, r, width):
+    """rectangle 0..w x 0..h with filleted corners, as segments + arcs on one layer"""
+    import math
+    s45 = r * (1 - math.sqrt(0.5))
+    for a, c in (((r, 0), (w - r, 0)), ((w, r), (w, h - r)), ((w - r, h), (r, h)), ((0, h - r), (0, r))):
+        k.seg(layer, P(*a), P(*c), width)
+    for (sx, sy), (mx, my), (ex, ey) in (
+            ((0, r), (s45, s45), (r, 0)), ((w - r, 0), (w - s45, s45), (w, r)),
+            ((w, h - r), (w - s45, h - s45), (w - r, h)), ((r, h), (s45, h - s45), (0, h - r))):
+        a = pcbnew.PCB_SHAPE(b)
+        a.SetShape(pcbnew.SHAPE_T_ARC)
+        a.SetArcGeometry(P(sx, sy), P(mx, my), P(ex, ey))
+        a.SetLayer(layer); a.SetWidth(MM(width))
+        b.Add(a)
+
+
+rounded_rect(pcbnew.Edge_Cuts, W, H, RF, 0.1)
+# mask opening: a 2 x setback wide stroke centred on the edge leaves a 0.5 mm mask-free strip inside it
+for _ml in (pcbnew.F_Mask, pcbnew.B_Mask):
+    rounded_rect(_ml, W, H, RF, 2 * MASK_SETBACK)
 
 # ---------- footprints ----------
 place, pads, setnet, padpos = k.place, k.pads, k.setnet, k.padpos
@@ -243,7 +266,9 @@ for conn, labs, dx in ((J1, ("+54V", "+54V", "+54V", "GND", "GND", "GND"), 4.4),
     for i, lab in enumerate(labs):
         q = padpos(conn, i + 1); text(lab, q[0] + dx, q[1], 0.8)
 text("54V IN", 14.0, 25.2, 1.1, rot=90, bold=True)
+text("from LOP-300-54", 16.0, 25.2, 0.8, rot=90)
 text("12V IN", 76.6, 33.0, 0.9, bold=True)
+text("LOP-300-12", 66.0, 36.1, 0.8)
 
 refat(R1, 10.6, 40.5, 90); refat(D2, 6.6, 46.0, 90)
 text("+", 2.6, 44.6, 1.0, bold=True); text("54V", 2.4, 47.4, 0.8, rot=90)
@@ -263,6 +288,27 @@ text("RACK POWER BOARD", 51.0, TY, 1.6, layer=B, bold=True)
 text("12V + 54V in -> 12V x4 / 5V / 54V x2", 51.0, TY + 2.6, 1.0, layer=B)
 text("2 layers, 2oz Cu, 1.6mm", 51.0, TY + 4.6, 1.0, layer=B)
 text("F2/F3 2.5A T 5x20, F4-F8 ATM 5A", 51.0, TY + 6.6, 1.0, layer=B)
+
+# ======================= TEST POINTS =======================
+# bare 2 mm THT pads (probe or hook clip), one per rail; +5V sits on its 3 mm track and shares
+# the GND point next to +12V (same GND net)
+TP = ("TestPoint", "TestPoint_THTPad_D2.0mm_Drill1.0mm")
+for i, (netname, x, y, lab, ldx) in enumerate((
+        ("+54V", 21.0, 18.5, "+54V", 0), ("GND54", 21.0, 24.0, "GND54", 0),
+        ("+12V", 64.5, 38.5, "+12V", 0), ("GND", 69.5, 38.5, "GND", 0),
+        ("+5V", 34.2, 51.1, "+5V", 0))):
+    tp = place(*TP, f"TP{i + 1}", x, y, val=lab)
+    tp.SetExcludedFromBOM(True); tp.Reference().SetVisible(False); tp.Value().SetVisible(False)
+    setnet(tp, "1", netname)
+    text(lab, x + ldx, y + 2.2, 0.8)
+
+# ======================= ID + URL =======================
+URL = "github.com/Gultak/homelab-power-supply"
+REV = "rev B 2026-12"
+text("RACK POWER BOARD " + REV, 25.6, 27.5, 0.8, rot=90, bold=True)
+text(URL, 23.6, 27.5, 0.8, rot=90)
+text(REV, 51.0, TY + 8.6, 1.0, layer=B, bold=True)
+text(URL, 51.0, TY + 10.4, 0.9, layer=B)
 
 b.Save(OUT)
 print("saved", OUT)

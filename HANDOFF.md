@@ -169,6 +169,12 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
   1.0 mm, 0.5 mm gap (set in `build.py` after the zones); SMD pads stay solid. 1 mm of 2 oz copper is
   about 4 A per spoke, so even 2 spokes cover the busiest pin (J10, ~8.3 A). Not in the boards ordered
   before this date.
+- **Rev B additions (2026-12-04, owner's checklist):** 1.5 mm corner fillets; solder mask pulled back
+  0.5 mm from the edge (F/B.Mask strokes along the outline) with copper-to-edge clearance raised to 0.8 mm;
+  test points TP1 +54V (21, 18.5), TP2 GND54 (21, 24), TP3 +12V (64.5, 38.5), TP4 GND (69.5, 38.5),
+  TP5 +5V (34.2, 51.1, on the 5 V track); ID "RACK POWER BOARD rev B 2026-12" and the repo URL on both
+  sides; PSU models next to the inputs. The board has no ESP, no Q1 and no vias, so the antenna,
+  return-via and thermal-via rules don't apply. Bump `REV` in `build.py` for the next order.
 - **Zones:** +54V top (x < X54 = 28.8, y 14.1–44); +5V top; +12V top; GND54 bottom (x < 28.8,
   y 14.1–71.5); GND bottom everywhere else. 4.5 mm radius copper keep-out rings at the M3 holes.
 
