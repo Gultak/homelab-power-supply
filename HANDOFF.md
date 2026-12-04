@@ -49,10 +49,10 @@ left, paste this file (or a link to it) into the new chat.
   - J9 is the 5 V AUX Molex 8981 on the top edge, far left. Its pinout is +5V, GND, GND, +5V,
     which is not the PC standard.
 - **54 V:** a fused passthrough in the left column.
-  - Fuses F2/F3: 5×20 mm, 2.5 A time-lag (Schurter 0031.8201 holders).
+  - Fuses F2/F3: 5×20 mm, 2.5 A time-lag, DC-rated (Schurter SPT 0001.2508, 300 VDC) in Schurter 0031.8201 holders.
   - It has its own ground (GND54), isolated by a 1.5 mm gap. No tie jumper (JP2 was removed).
 - **12 V:** fuses F4–F7 are ATM 5 A (Keystone 3568 holders). F8 (5 A) feeds the Pololu.
-  C5/C6 are 470 µF 16 V polymer capacitors (16SEPG470M).
+  C5/C6 are 470 µF 25 V polymer capacitors (Chemi-Con APSW250ELL471MHB5S, Ø8 × 13 mm).
 - **5 V:** Pololu D24V90F5, soldered flat between the inputs.
   - Mounting: 2× 4-pin 0.1" headers in the end rows of small holes, plus solid wire links
     through the four large holes, which carry the current. No standoffs.
@@ -75,11 +75,11 @@ left, paste this file (or a link to it) into the new chat.
 
 ## Ordering and BOM
 
-- **DigiKey order:** 12 lines, about €77.85 inc. VAT. Upload `digikey-bom.csv` as it is.
+- **DigiKey order:** 12 lines, about €77.51 inc. VAT. Upload `digikey-bom.csv` as it is.
   - LOP-300-12
-  - F2/F3: Schurter 0031.8201 holders, 0853.0551 covers, 4× Littelfuse 021802.5MXP
+  - F2/F3: Schurter 0031.8201 holders, 0853.0551 covers, 4× Schurter 0001.2508 (SPT, 300 VDC)
   - F4–F8: 5× Keystone 3568 holders, 8× 0297005.WXNV fuses
-  - 2× 16SEPG470M
+  - 2× APSW250ELL471MHB5S (25 V)
   - R1: 13-RC2512FK-075K1LCT-ND (cut tape, not the `TR` tape-and-reel number)
   - R2/R3
   - 3× SSI-LXMP059ID
@@ -295,8 +295,9 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
 **DigiKey part numbers**
 - `311-…FRCT-ND` is Yageo **1206**; for R1 (2512) use `13-RC2512FK-075K1LCT-ND`. A `…TR-ND`
   suffix is a full reel; `CT` is cut tape.
-- The 2.5 A 5×20 fuse is 021802.5MXP (Littelfuse 218 series, time-lag).
-- The BOM total (€77.85) is inc. VAT; R1 is €0.31 + VAT.
+- The 2.5 A 5×20 fuse is Schurter 0001.2508 (SPT, ceramic time-lag, 250 VAC / 300 VDC, 1.5 kA).
+  The Littelfuse 021802.5MXP (218 series) ordered first has no DC rating; keep it as a spare only.
+- The BOM total (€77.51) is inc. VAT; R1 is €0.31 + VAT.
 
 **Powerpole**
 - Standard and finger-proof housings don't mate with each other.
@@ -317,10 +318,11 @@ Accepted / for the build:
   cables too short to cross (planned) or pull a pin and block that cavity in the 54 V plug.
 - **R-m1:** a hard 54 V short may trip the PSU's hiccup (3 s) before F2/F3 open; the 218 curve puts a
   2.5 A fuse at about 1 s at 8 A, so it should open first.
-- **R-m2:** the 5×20 218 fuses are 250 VAC only (no DC rating). Low risk, the LOP-300-54 limits a fault
-  to about 8.3 A. Optional: a 5×20 fuse with a DC rating of at least 63 V.
-- **R-m7 (optional):** no TVS on the 54 V outputs. **R-m8 (optional):** C5/C6 are 16 V on a rail whose
-  OVP may trip at up to 15.6 V; 20/25 V parts would add margin.
+- **R-m2 (done, rev C):** F2/F3 are now DC-rated Schurter SPT 0001.2508 (300 VDC, 1.5 kA). The
+  021802.5MXP fuses already ordered are 250 VAC only; they work, but use the SPT fuses.
+- **R-m7 (optional, not done):** no TVS on the 54 V outputs.
+- **R-m8 (done, rev C):** C5/C6 are now 25 V (APSW250ELL471MHB5S, same Ø8 mm / 3.5 mm footprint),
+  so the 12 V rail's OVP (up to 15.6 V) has margin. The 16SEPG470M already ordered also fit.
 - **R-m9:** the Dupont LED leads are not polarised: mark the + lead (pin 1, `+` on the silk).
 
 ## Open items

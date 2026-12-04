@@ -8,7 +8,7 @@ a LOP-300-54 for 54 V and a **LOP-200-12 or LOP-300-12** for 12 V. There is no D
 |---|---|---|---|
 | 54 V IN | J1 (6-pin JST VH, left edge, top end) | — (LOP-300-54's own protection) | from LOP-300-54 |
 | 12 V IN | J10 (6-pin JST VH, right edge, top end) | — | from LOP-200-12 / LOP-300-12 |
-| 54 V OUT 1 / 2 | J2, J3 (screw terminals, left edge, bottom end) | F2, F3 5×20 T 2.5 A | 2 A each |
+| 54 V OUT 1 / 2 | J2, J3 (screw terminals, left edge, bottom end) | F2, F3 5×20 T 2.5 A (300 VDC) | 2 A each |
 | 5 V OUT | J8 (screw terminal, bottom edge) | F8 ATM 5 A on the Pololu's 12 V feed; Pololu current limit | 6 A, **shared with J9** |
 | 12 V OUT 1–4 | J4–J7 (screw terminals, bottom edge) | F4–F7 ATM mini blade (5 A, or 3 A per load) | 3–5 A each |
 | 5 V AUX | J9 (4-pin Molex 8981, top edge, far left) | same as J8 | pinout **+5V, GND, GND, +5V** |

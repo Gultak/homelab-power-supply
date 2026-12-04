@@ -132,8 +132,8 @@ m = place("Fuse", "Fuseholder_Blade_Mini_Keystone_3568", "F8", F8X, F8Y, 180, "A
 setnet(m, 1, "+12V"); setnet(m, 2, "12V_PL"); F["F8"] = m
 
 # --- 12 V bulk caps below J10
-C5 = place("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C5", 76.5, 38.0, 0, "470uF 16V polymer")
-C6 = place("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C6", 76.5, 47.0, 0, "470uF 16V polymer")
+C5 = place("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C5", 76.5, 38.0, 0, "470uF 25V polymer")
+C6 = place("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", "C6", 76.5, 47.0, 0, "470uF 25V polymer")
 for c in (C5, C6):
     setnet(c, 1, "+12V"); setnet(c, 2, "GND")
 
@@ -299,7 +299,7 @@ TY = 31.0
 text("RACK POWER BOARD", 51.0, TY, 1.6, layer=B, bold=True)
 text("12V + 54V in -> 12V x4 / 5V / 54V x2", 51.0, TY + 2.6, 1.0, layer=B)
 text("2 layers, 2oz Cu, 1.6mm", 51.0, TY + 4.6, 1.0, layer=B)
-text("F2/F3 2.5A T 5x20, F4-F8 ATM 5A", 49.8, TY + 6.6, 1.0, layer=B)
+text("F2/F3 T2.5A DC, F4-F8 ATM 5A", 49.8, TY + 6.6, 1.0, layer=B)
 
 # ======================= TEST POINTS =======================
 # bare 2 mm THT pads (probe or hook clip), one per rail; +5V sits on its 3 mm track and shares
