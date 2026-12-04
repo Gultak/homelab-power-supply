@@ -209,6 +209,16 @@ zone("GND54", pcbnew.B_Cu, [(e, Y54), (X54, Y54), (X54, 71.5), (e, 71.5)])
 zone("GND", pcbnew.B_Cu, [(e, e), (W - e, e), (W - e, H - e), (e, H - e), (e, 73.0), (X54 + 1.5, 73.0), (X54 + 1.5, Y54 - 1.5),
                          (e, Y54 - 1.5)])
 
+# thermal relief on through-hole pads (easier hand soldering on 2 oz copper); SMD pads stay solid.
+# 4 spokes x 1.0 mm of 2 oz copper: ~4 A each by IPC-2221 (10 C rise, long-trace basis), so >=8 A per pad
+# even with only 2 spokes; the busiest pin (J10, 25 A over 3 pins) carries ~8.3 A. Spokes are only 0.5 mm long.
+for z in b.Zones():
+    if z.GetIsRuleArea():
+        continue
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_THT_THERMAL)
+    z.SetThermalReliefGap(MM(0.5))
+    z.SetThermalReliefSpokeWidth(MM(1.0))
+
 # copper keep-out rings around the mounting holes: 9 mm dia (screw head / washer)
 for (hx, hy) in ((4, 4), (W - 4, 4), (4, H - 4.5), (W - 4, H - 4.5)):
     k.keepout_circle(hx, hy, 4.5)

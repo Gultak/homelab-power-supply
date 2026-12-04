@@ -165,6 +165,10 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
       v = 2.54 (VIN end) and v = 38.06 (VOUT end).
     - Header rows (1.8 mm pad, 1.0 mm drill): u = 6.35, 8.89 (live) and 11.43, 13.97 (GND), at
       v = 5.08 and v = 35.52.
+- **Thermal relief (2026-12-04, owner's rule):** all pours connect to through-hole pads with 4 spokes of
+  1.0 mm, 0.5 mm gap (set in `build.py` after the zones); SMD pads stay solid. 1 mm of 2 oz copper is
+  about 4 A per spoke, so even 2 spokes cover the busiest pin (J10, ~8.3 A). Not in the boards ordered
+  before this date.
 - **Zones:** +54V top (x < X54 = 28.8, y 14.1–44); +5V top; +12V top; GND54 bottom (x < 28.8,
   y 14.1–71.5); GND bottom everywhere else. 4.5 mm radius copper keep-out rings at the M3 holes.
 
