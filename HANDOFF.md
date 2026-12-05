@@ -70,8 +70,7 @@ left, paste this file (or a link to it) into the new chat.
   gone along with them.
 - **DRC:** 0 electrical violations, 0 unconnected, checked against the JLCPCB fab rules (see
   "Fab rules" below). The only remaining items are silkscreen overlaps (footprint outlines over pads,
-  text near the edge), library notices, the test-point circles, and two 0.8 mm labels (front
-  "54V1"/"54V2", see below).
+  text near the edge), library notices and the test-point circles. All silk text is >= 1.0 mm.
 
 ## Ordering and BOM
 
@@ -188,8 +187,9 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
   the net class). KiCad and `post.py` pick the file up automatically. Silkscreen follows the fab minimum
   (1.0 mm high, 0.15 mm stroke) through `k.silk_min`; `dru.fab_silk()` raises any library text.
   Library footprints stay untouched, so the TP1-TP5 silk circles keep KiCad's 0.14 mm to their pads
-  (rule 0.15, warning only; editing them would trigger "footprint does not match library"). Exception: the front "54V1"/"54V2" labels stay 0.8 mm bold,
-  because the gap between the J2/J3 outline and F3 is only 1.27 mm (the back has the full labels).
+  (rule 0.15, warning only; editing them would trigger "footprint does not match library"). The front "54V1"/"54V2" labels sit inside the J2/J3
+  outlines beside the screw pads at 1.0 mm (Peter, 2026-12-05), and F8's "5A" sits above the holder,
+  clear of the F8 reference below it.
   The top ID is now "RACK POWER BOARD rev C" plus the URL split over two lines (left of the 54 V
   pour split); the date stays on the back. J9's silk outline grew 0.25 mm per side to clear its MP pads.
 - **Zones:** +54V top (x < X54 = 28.8, y 14.1–44); +5V top; +12V top; GND54 bottom (x < 28.8,

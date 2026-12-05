@@ -268,9 +268,8 @@ for ref, x in JX.items():
 for ref, y in LY.items():
     lx = LX + 6.0
     text("+", lx, y, 0.9, bold=True); text("-", lx, y + 5.08, 0.9, bold=True)
-    # 1.27 mm gap between the block outline and F3: 1.0 mm text doesn't fit, documented exception
-    # (the back side carries the full 1.0 mm label)
-    text(JSHORT[ref], lx, y + 2.54, 0.8, rot=90, bold=True, small_ok=True)
+    # inside the block outline, beside the screw pads (Peter, 2026-12-05: 1.0 mm, inside the part)
+    text(JSHORT[ref], LX + 3.4, y + 2.54, 1.0, rot=90, bold=True)
     text("+", lx, y, 1.0, layer=B, bold=True); text("-", lx, y + 5.08, 1.0, layer=B, bold=True)
     text(JVAL[ref], lx + 1.6, y + 2.54, 0.9, rot=90, layer=B, bold=True)
 for conn, labs, dx in ((J1, ("+54V", "+54V", "+54V", "GND", "GND", "GND"), 5.9),
@@ -292,7 +291,7 @@ for ref in ("F2", "F3"):
     text("2.5A", FX54[ref], Ft + 5.8, 1.0, rot=90); refat(F[ref], FX54[ref], Ft + 16.5, 90, 1.0)
 for ref, jref in (("F4", "J4"), ("F5", "J5"), ("F6", "J6"), ("F7", "J7")):
     text("5A", C[jref], Fy + 4.2, 0.9); refat(F[ref], C[jref], Fy + 6.9, 90, 0.8)
-text("5A", F8X - 5.0, 13.0, 0.9)
+text("5A", F8X - 5.0, 3.2, 1.0)    # above the holder; the F8 reference stays below it
 refat(C5, 72.6, 42.6); refat(C6, 80.9, 52.6)
 # back-side title block: below the Pololu pads (they end at y ~29.4)
 TY = 31.0
