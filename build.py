@@ -220,56 +220,25 @@ track([padpos(R2, 2), padpos(D3, 1)], "LED12", 0.4)
 track([padpos(R3, 2), padpos(D4, 1)], "LED5", 0.4)
 
 
-# ======================= TEST-BENCH STATUS LEDS (Peter, 2026-12-07) =======================
-# One small red 0603 LED per connector rail, ~1 mA, so the board shows on the bench which inputs
-# are live and which output fuses have blown. Cathodes go to the bottom ground pour through a via
-# beside the pad (never on it). The case-mounted LED headers D2-D4 stay as they are.
+# ======================= TEST-BENCH LEDS (Peter, 2026-12-07) =======================
+# A small red 0603 LED in parallel with each case-LED header (D2-D4), sharing its series resistor,
+# so the rails show on the bench without the case LEDs plugged in. With a case LED plugged in the
+# two share the ~10 mA; without one the onboard LED takes all of it (0603 red: 30 mA max). No
+# extra resistors and no vias: each LED joins its header's two pins directly.
 LED_FP = ("LED_SMD", "LED_0603_1608Metric")
-R0603 = ("Resistor_SMD", "R_0603_1608Metric")
-R1206 = ("Resistor_SMD", "R_1206_3216Metric")
-def bench_led(dref, rref, rail, gnd, rfp, rval, rxy, rrot, dxy, drot, vxy, why):
-    """R from `rail` to the LED anode, LED cathode -> via to the `gnd` pour"""
-    r = place(*rfp, rref, rxy[0], rxy[1], rrot, rval)
-    d = place(*LED_FP, dref, dxy[0], dxy[1], drot, "red")
-    a = "LED_" + dref
-    r.Reference().SetVisible(False); d.Reference().SetVisible(False)   # placed as plain silk text below
-    setnet(r, 1, rail); setnet(r, 2, a); setnet(d, 2, a); setnet(d, 1, gnd)
-    track([padpos(r, 2), padpos(d, 2)], a, 0.4)
-    track([padpos(d, 1), vxy], gnd, 0.4); via(vxy[0], vxy[1], gnd)
-    return r, d
-
-# 12 V outputs: a row in the 1.9 mm strip between each holder (F4-F7) and its terminal label,
-# R pin 1 joined to the fuse -> terminal track on its left
-LY12 = 67.25
-for i, (fref, jref) in enumerate((("F4", "J4"), ("F5", "J5"), ("F6", "J6"), ("F7", "J7"))):
-    x0 = JX[jref]
-    r, d = bench_led(f"D{10 + i}", f"R{9 + i}", JNET[jref][0], "GND", R0603, "10k",
-                     (x0 + 3.6, LY12), 0, (x0 + 6.65, LY12), 180, (x0 + 8.55, LY12), "12 V output")
-    track([(x0 + 1.8, LY12), padpos(r, 1)], JNET[jref][0], 0.6)
-    # references in the gap right of the holder (rot 90), above the LED row
-    text(f"R{9 + i} D{10 + i}", x0 + 7.7, 58.2, 1.0, rot=90)
-# 54 V output 2 (J3 via F3): row under F3, R pin 1 up to F3's output pad
-r, d = bench_led("D9", "R8", "OUT54_2", "GND54", R1206, "47k", (18.1, 67.7), 0, (22.0, 67.7), 180,
-                 (23.9, 67.7), "54 V output 2")
-track([padpos(F["F3"], 2), (padpos(r, 1)[0], 66.0), padpos(r, 1)], "OUT54_2", 0.6)
-text("R8 D9", 18.1, 69.9, 1.0)
-# 54 V output 1 (J2 via F2): left of F3, R pin 1 down to the OUT54_1 track at y 50.5
-r, d = bench_led("D8", "R7", "OUT54_1", "GND54", R1206, "47k", (10.3, 46.5), 90, (8.1, 46.5), 90,
-                 (8.1, 48.8), "54 V output 1")
-track([padpos(r, 1), (padpos(r, 1)[0], 50.5)], "OUT54_1", 0.6)
-text("R7", 10.3, 43.6, 1.0); text("D8", 8.1, 43.6, 1.0)
-# 54 V input: in the +54V pour between "from LOP-300-54" and the URL column (R pin 1 sits in the pour)
-r, d = bench_led("D5", "R4", "+54V", "GND54", R1206, "47k", (20.3, 30.0), 270, (20.3, 34.0), 90,
-                 (20.3, 36.3), "54 V input")
-text("R4", 18.6, 30.0, 1.0, rot=90); text("D5", 18.6, 34.0, 1.0, rot=90)
-# 12 V input: in the +12V pour above R2/D3
-r, d = bench_led("D6", "R5", "+12V", "GND", R0603, "10k", (54.0, 41.5), 0, (57.0, 41.5), 180,
-                 (58.9, 41.5), "12 V input")
-text("R5 D6", 55.5, 39.6, 1.0)
-# 5 V (J8 / J9): in the +5V strip right of the 3 mm track, below TP5
-r, d = bench_led("D7", "R6", "+5V", "GND", R0603, "3k3", (34.9, 55.3), 270, (34.9, 58.6), 90,
-                 (34.9, 60.9), "5 V")
-text("R6", 34.9, 63.0, 1.0); text("D7", 34.9, 64.6, 1.0)
+def bench_led(dref, hdr, x, y, rot, lnet, gnd):
+    d = place(*LED_FP, dref, x, y, rot, "red")
+    d.Reference().SetVisible(False)          # placed as plain silk text
+    setnet(d, 2, lnet); setnet(d, 1, gnd)
+    track([padpos(d, 2), padpos(hdr, 1)], lnet, 0.4)
+    track([padpos(d, 1), padpos(hdr, 2)], gnd, 0.4)
+    return d
+bench_led("D5", D2, 8.1, 46.0, 90, "LED54", "GND54")    # right of D2, anode up towards pin 1
+text("D5", 8.1, 43.6, 1.0)
+bench_led("D6", D3, 55.8, 43.9, 180, "LED12", "GND")    # above D3 (pins side by side)
+text("D6", 58.6, 43.9, 1.0)
+bench_led("D7", D4, 38.0, 46.4, 90, "LED5", "GND")      # right of D4, in the gap between the pours
+text("D7", 38.2, 43.6, 1.0)
 
 # ======================= ZONES =======================
 e = 0.6
@@ -337,7 +306,7 @@ refat(R1, 10.6, 40.5, 90); refat(D2, 6.6, 46.0, 90)
 text("+", 2.6, 44.6, 1.0, bold=True); text("54V", 2.4, 47.4, 0.8, rot=90)
 refat(R2, 50.0, 45.1); refat(D3, 55.8, 49.4)
 text("+", 54.5, 45.1, 1.0, bold=True); text("12V", 61.0, 47.0, 0.8)
-refat(R3, 37.5, 40.5, 90); refat(D4, 37.5, 46.4, 90)
+refat(R3, 37.5, 40.5, 90); refat(D4, 39.6, 46.4, 90)   # right of D7, which sits beside the header
 text("+", 33.6, 45.1, 1.0, bold=True); text("5V", 33.0, 48.2, 0.8, rot=90)
 for ref in ("F2", "F3"):
     text("2.5A", FX54[ref], Ft + 5.8, 1.0, rot=90); refat(F[ref], FX54[ref], Ft + 16.5, 90, 1.0)

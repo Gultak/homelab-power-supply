@@ -61,8 +61,8 @@ a LOP-300-54 for 54 V and a **LOP-200-12 or LOP-300-12** for 12 V. There is no D
   15.3 mm). The right-angle plug enters from the top edge.
 * **J9 warning:** its pinout (+5V, GND, GND, +5V) is **not** the PC standard (+12V, GND,
   GND, +5V). Never plug a PC PSU's peripheral cable into it.
-* **Test-bench LEDs:** small onboard LEDs (about 1 mA) show every rail at its connector: 54V IN,
-  12V IN, 5V, 54V1/54V2 and 12V1–12V4 after their fuses, so a blown fuse shows as a dark LED.
+* **Test-bench LEDs:** a small onboard LED (D5/D6/D7) sits across each LED header, so the 54 V,
+  12 V and 5 V rails show on the bench without the case LEDs. It shares the header's resistor.
 * **Status LEDs** are 2-pin 2.54 mm headers (D2 = 54 V, D3 = 12 V, D4 = 5 V), so the LEDs
   can sit in the case front and connect with female Dupont leads. Pin 1 (marked `+`) is
   the LED anode, already behind its series resistor (R1–R3 stay on the board); pin 2 is

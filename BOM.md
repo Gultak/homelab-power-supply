@@ -36,10 +36,7 @@ including VAT, as checked in November 2026.
 | 🛒 | R1 | 1 | 5.1 kΩ 1 %, 2512, 1 W | Yageo | RC2512FK-075K1L | [13-RC2512FK-075K1LCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC2512FK-075K1L/5922310) | 0.38 |
 | 🛒 | R2 | 1 | 1 kΩ 1 %, 1206 | Yageo | RC1206FR-071KL | [311-1.00KFRCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC1206FR-071KL/728387) | 0.11 |
 | 🛒 | R3 | 1 | 300 Ω 1 %, 1206 | Yageo | RC1206FR-07300RL | [311-300FRCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC1206FR-07300RL/728804) | 0.11 |
-| 🛒 | D5–D13 | 9 | LED red 631 nm, 0603: test-bench status LEDs, ~1 mA each (10 incl. 1 spare) | Lite-On | LTST-C191KRKT | [160-1447-1-ND](https://www.digikey.ie/en/products/detail/lite-on-inc/LTST-C191KRKT/386836) | 1.90 |
-| 🛒 | R4, R7, R8 | 3 | 47 kΩ 1 %, 1206 (54 V status LEDs) | Yageo | RC1206FR-0747KL | [311-47.0KFRCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC1206FR-0747KL/731878) | 0.50 |
-| 🛒 | R5, R9–R12 | 5 | 10 kΩ 1 %, 0603 (12 V status LEDs) | Panasonic | ERJ-3EKF1002V | [P10.0KHCT-ND](https://www.digikey.ie/en/products/detail/panasonic-electronic-components/ERJ-3EKF1002V/196075) | 0.40 |
-| 🛒 | R6 | 1 | 3.3 kΩ 1 %, 0603 (5 V status LED) | Panasonic | ERJ-3EKF3301V | [P3.30KHCT-ND](https://www.digikey.ie/en/products/detail/panasonic-electronic-components/ERJ-3EKF3301V/196199) | 0.40 |
+| 🛒 | D5–D7 | 3 | LED red 631 nm, 0603: test-bench LEDs in parallel with the case-LED headers D2–D4 (5 incl. 2 spare) | Lite-On | LTST-C191KRKT | [160-1447-1-ND](https://www.digikey.ie/en/products/detail/lite-on-inc/LTST-C191KRKT/386836) | 1.10 |
 | 🏠 | D2–D4 | 3 | Pin header 1×2, 2.54 mm, vertical | Sullins | PREC002SAAN-RC | | |
 | 🛒 | (case LEDs) | 3 | Panel-mount LED, 2 × 5 mm, red diffused, snap-in, no built-in resistor | Lumex | SSI-LXMP059ID | [67-1179-ND](https://www.digikey.ie/en/products/detail/lumex-opto-components-inc/SSI-LXMP059ID/144717) | 3.14 |
 | 🏠 | (LED leads) | 3 | Dupont jumper, female–female, 2-pin | generic | 2.54 mm Dupont F-F | | |
@@ -50,7 +47,7 @@ including VAT, as checked in November 2026.
 | 🛒 | — | 14+ | Wire ferrule, 1.0 mm² × 8 mm, red (DIN 46228-4) | Phoenix Contact | 3200030 (AI 1-8 RD) | [277-2188-ND](https://www.digikey.ie/en/products/detail/phoenix-contact/3200030/349907) | 2.76 |
 | 🏠 | — | ~2 m | Wire AWG 16 (1.3 mm²): J1/J10 input cables from the PSUs; VH crimps take AWG 22–16 only, not 1.5 mm² | generic | AWG 16 silicone (or H05V-K 1.0 mm²) | | |
 | 🏠 | — | as needed | Wire 1 mm² (AWG 18), red + black: output leads (12 V, 5 V) and 54 V Powerpole leads | generic | H05V-K 1.0 mm² or AWG 18 silicone | | |
-| | **Total** | | **DigiKey order (🛒)** | | | | **80.71** |
+| | **Total** | | **DigiKey order (🛒)** | | | | **78.61** |
 
 ## Notes
 
