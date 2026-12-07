@@ -227,7 +227,7 @@ track([padpos(R3, 2), padpos(D4, 1)], "LED5", 0.4)
 # extra resistors and no vias: each LED joins its header's two pins directly.
 LED_FP = ("LED_SMD", "LED_0603_1608Metric")
 def bench_led(dref, hdr, x, y, rot, lnet, gnd):
-    d = place(*LED_FP, dref, x, y, rot, "red")
+    d = place(*LED_FP, dref, x, y, rot, "APT1608EC red")
     d.Reference().SetVisible(False)          # placed as plain silk text
     setnet(d, 2, lnet); setnet(d, 1, gnd)
     track([padpos(d, 2), padpos(hdr, 1)], lnet, 0.4)

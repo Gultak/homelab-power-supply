@@ -61,10 +61,12 @@ left, paste this file (or a link to it) into the new chat.
     edge. GND is the large hole on the column side.
   - Check that last point against the labels on the real module before soldering. The pinout
     came from Pololu's drawing, and its first reading had VIN and VOUT swapped.
-- **Test-bench LEDs (2026-12-07, Peter):** red 0603 LEDs D5/D6/D7 (LTST-C191KRKT) sit right next to
+- **Test-bench LEDs (2026-12-07, Peter):** red 0603 LEDs D5/D6/D7 (Kingbright APT1608EC, GaAsP/GaP high-efficiency red,
+  Vf 2.0 V typ / 2.5 V max at 20 mA: the same chip type and Vf as the case LEDs, Lumex SSI-LXMP059ID, 635 nm,
+  2.0/2.5 V; a brighter AlInGaP LED would take most of the shared current) sit right next to
   the headers D2/D3/D4, wired straight across the two header pins, so they share R1–R3 with the case
   LED (no extra resistors, no vias). With a case LED plugged in the two share the ~10 mA; without one
-  the onboard LED takes all of it (0603 red is rated 30 mA). Code: "TEST-BENCH LEDS" in `build.py`.
+  the onboard LED takes all of it (rated 30 mA). Code: "TEST-BENCH LEDS" in `build.py`.
 - **Status LEDs:** about 10 mA each. They are case-mounted Lumex SSI-LXMP059ID LEDs on
   2.54 mm Dupont headers D2–D4, with the series resistors on the board:
   - R1 5.1 kΩ 2512, 1 W (0.53 W)
@@ -78,7 +80,7 @@ left, paste this file (or a link to it) into the new chat.
 
 ## Ordering and BOM
 
-- **DigiKey order:** 13 lines, about €78.61 inc. VAT (the LED line from 2026-12-07 is an estimated price, not yet checked on digikey.ie). Upload `digikey-bom.csv` as it is.
+- **DigiKey order:** 13 lines, about €78.56 inc. VAT (APT1608EC €0.17 ex VAT each, checked on digikey.ie 2026-12-07, 144k in stock). Upload `digikey-bom.csv` as it is.
   - LOP-300-12
   - F2/F3: Schurter 0031.8201 holders, 0853.0551 covers, 4× Schurter 0001.2508 (SPT, 300 VDC)
   - F4–F8: 5× Keystone 3568 holders, 8× 0297005.WXNV fuses

@@ -26,7 +26,7 @@ PARTS = [
  ('🛒', 'R1', '1', '5.1 kΩ 1 %, 2512, 1 W', 'Yageo', 'RC2512FK-075K1L', '13-RC2512FK-075K1LCT-ND', 'https://www.digikey.ie/en/products/detail/yageo/RC2512FK-075K1L/5922310', 0.38, (1, 'R1')),
  ('🛒', 'R2', '1', '1 kΩ 1 %, 1206', 'Yageo', 'RC1206FR-071KL', '311-1.00KFRCT-ND', 'https://www.digikey.ie/en/products/detail/yageo/RC1206FR-071KL/728387', 0.11, (1, 'R2')),
  ('🛒', 'R3', '1', '300 Ω 1 %, 1206', 'Yageo', 'RC1206FR-07300RL', '311-300FRCT-ND', 'https://www.digikey.ie/en/products/detail/yageo/RC1206FR-07300RL/728804', 0.11, (1, 'R3')),
- ('🛒', 'D5–D7', '3', 'LED red 631 nm, 0603: test-bench LEDs in parallel with the case-LED headers D2–D4 (5 incl. 2 spare)', 'Lite-On', 'LTST-C191KRKT', '160-1447-1-ND', 'https://www.digikey.ie/en/products/detail/lite-on-inc/LTST-C191KRKT/386836', 1.10, (5, 'D5-D7 bench LED')),
+ ('🛒', 'D5–D7', '3', 'LED red 0603, high-efficiency red GaAsP/GaP like the case LEDs (so the pair shares current evenly): test-bench LEDs across the case-LED headers D2–D4 (5 incl. 2 spare)', 'Kingbright', 'APT1608EC', '754-1117-1-ND', 'https://www.digikey.ie/en/products/detail/kingbright/APT1608EC/1747515', 1.05, (5, 'D5-D7 bench LED')),
  ('🏠', 'D2–D4', '3', 'Pin header 1×2, 2.54 mm, vertical', 'Sullins', 'PREC002SAAN-RC', '', '', None, None),
  ('🛒', '(case LEDs)', '3', 'Panel-mount LED, 2 × 5 mm, red diffused, snap-in, no built-in resistor', 'Lumex', 'SSI-LXMP059ID', '67-1179-ND', 'https://www.digikey.ie/en/products/detail/lumex-opto-components-inc/SSI-LXMP059ID/144717', 3.14, (3, 'Case LEDs')),
  ('🏠', '(LED leads)', '3', 'Dupont jumper, female–female, 2-pin', 'generic', '2.54 mm Dupont F-F', '', '', None, None),
