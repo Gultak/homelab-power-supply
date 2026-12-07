@@ -61,6 +61,12 @@ left, paste this file (or a link to it) into the new chat.
     edge. GND is the large hole on the column side.
   - Check that last point against the labels on the real module before soldering. The pinout
     came from Pololu's drawing, and its first reading had VIN and VOUT swapped.
+- **Test-bench LEDs (2026-12-07, Peter):** nine onboard red 0603 LEDs (LTST-C191KRKT) at about
+  1 mA, one per connector rail: D5 54V IN, D6 12V IN, D7 5V, D8/D9 54V1/54V2 (after F2/F3), D10–D13
+  12V1–12V4 (after F4–F7), so a blown fuse shows as a dark LED. Resistors R4/R7/R8 47 kΩ 1206, R5 and
+  R9–R12 10 kΩ 0603, R6 3.3 kΩ 0603. Cathodes go to the bottom pour (GND or GND54) through a via beside
+  the pad. Their silk references are plain texts ("R9 D10" in the gap right of each holder), the
+  footprint references are hidden. Code: the "TEST-BENCH STATUS LEDS" block in `build.py`.
 - **Status LEDs:** about 10 mA each. They are case-mounted Lumex SSI-LXMP059ID LEDs on
   2.54 mm Dupont headers D2–D4, with the series resistors on the board:
   - R1 5.1 kΩ 2512, 1 W (0.53 W)
@@ -74,7 +80,7 @@ left, paste this file (or a link to it) into the new chat.
 
 ## Ordering and BOM
 
-- **DigiKey order:** 12 lines, about €77.51 inc. VAT. Upload `digikey-bom.csv` as it is.
+- **DigiKey order:** 16 lines, about €80.71 inc. VAT (the four LED lines from 2026-12-07 are estimated prices, not yet checked on digikey.ie). Upload `digikey-bom.csv` as it is.
   - LOP-300-12
   - F2/F3: Schurter 0031.8201 holders, 0853.0551 covers, 4× Schurter 0001.2508 (SPT, 300 VDC)
   - F4–F8: 5× Keystone 3568 holders, 8× 0297005.WXNV fuses
@@ -94,7 +100,7 @@ left, paste this file (or a link to it) into the new chat.
 - **PCB:** ordered from JLCPCB, 2 oz copper. That order predates 2026-11-27 (layout of commit 6ba7b27); since
   then the repo moved the back-side title, F4–F7 (3 mm up), D4/R3 and C5/C6, so the ordered boards differ
   from the repo files.
-- **No stencil needed:** only R1–R3 are SMD.
+- **No stencil needed:** the SMD parts are R1–R12 and the 0603 LEDs D5–D13, all hand-solderable.
 - **Wire:**
   - 16 AWG for the two input cables
   - 18 AWG red and black for the output leads and the 54 V Powerpole leads
@@ -234,7 +240,7 @@ Then check the DRC report (goal: 0 electrical violations, 0 unconnected).
 - **Pololu: mounted flat on 0.1" headers in the end rows plus solid wire links through the large
   holes, no standoffs.** The owner's idea. The small pins can't carry the 6 A, so the links carry the
   current. The 2.5–5 mm gap lets air under it. The M2 standoff holes and their keep-outs went with it.
-- **No stencil:** only R1–R3 are SMD; hand-solder them.
+- **No stencil:** the SMD parts (R1–R12, LEDs D5–D13) are few; hand-solder them.
 
 **Sourcing**
 - **DigiKey Ireland**, pooled with friends for free delivery (€92.25). Mouser was about €3
