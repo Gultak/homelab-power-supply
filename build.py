@@ -57,12 +57,11 @@ for _ml in (pcbnew.F_Mask, pcbnew.B_Mask):
 
 # ---------- footprints ----------
 place, pads, setnet, padpos = k.place, k.pads, k.setnet, k.padpos
-track, via, stitch, text, custom_fp = k.track, k.via, k.stitch, k.text, k.custom_fp
+track, text, custom_fp = k.track, k.text, k.custom_fp
 near, refat, zone = k.near, k.refat, k.zone
 
 
 # ======================= PLACEMENT =======================
-VH2 = ("Connector_JST", "JST_VH_B2P-VH_1x02_P3.96mm_Vertical")
 VH6 = ("Connector_JST", "JST_VH_B6P-VH_1x06_P3.96mm_Vertical")
 HDR = ("Connector_PinHeader_2.54mm", "PinHeader_1x02_P2.54mm_Vertical")
 
@@ -163,7 +162,6 @@ text("on 0.1in headers + wire links", pcx, pcy + 2, 0.9)
 VOUT_L = pol(7.62, 38.06); VIN_L = pol(7.62, 2.54)
 text("VOUT", VOUT_L[0] + 5.0, VOUT_L[1] - 3.2, 0.8); text("VIN", VIN_L[0] - 5.0, VIN_L[1] - 3.2, 0.8)
 _c = pol(19.03, 16.5); text("FB PG EN pins this side", _c[0], _c[1] - 2.0, 0.8)
-PY = PY0 + 20.3 + 3.7
 
 # --- J9: 4-pin Molex 8981 on the top edge, far left (right-angle tab holes towards the edge)
 MX, MY = 15.28, 8.0
@@ -171,13 +169,16 @@ J9 = custom_fp("J9", "Molex_8981_1x04_P5.08mm_Horizontal",
                [(i + 1, MX + 5.08 * i, MY, 3.0, 1.7) for i in range(4)]
                + [("MP", MX - 5.08, MY - 5.08, 3.0, 1.7), ("MP", MX + 15.24 + 5.08, MY - 5.08, 3.0, 1.7)],
                outline=(MX - 6.85, 0.4, MX + 15.24 + 6.85, MY + 4.5), silk_label=(MX + 15.24 + 8.4, 2.0))
+J9.FindPadByNumber("1").SetShape(pcbnew.PAD_SHAPE_RECT)   # square Pin 1 indicator
 for i, nm in enumerate(("+5V", "GND", "GND", "+5V")):
     setnet(J9, i + 1, nm)
 setnet(J9, "MP", "GND")
-text("5V AUX", MX + 7.62, MY + 3.0, 1.1, bold=True)
+# visible outside J9 outline after soldering, warning of non-PC pinout (+5V, GND, GND, +5V on back)
+text("5V AUX (NON-PC)", MX + 7.62, MY + 5.4, 0.9, bold=True)
+text("1", MX, MY + 2.6, 0.8, bold=True)
 
 # --- LED headers (Dupont 2.54 mm): pin 1 = LED anode via resistor, pin 2 = cathode
-R1 = place("Resistor_SMD", "R_2512_6332Metric", "R1", 5.5, 40.5, 0, "5.1k 1W")
+R1 = place("Resistor_SMD", "R_2512_6332Metric", "R1", 5.5, 40.5, 0, "10k 1W")
 D2 = place(*HDR, "D2", 4.5, 44.6, 0, "LED 54V header")
 setnet(R1, 1, "+54V"); setnet(R1, 2, "LED54"); setnet(D2, 1, "LED54"); setnet(D2, 2, "GND54")
 R2 = place("Resistor_SMD", "R_1206_3216Metric", "R2", 50.0, 47.0, 0, "1k")
@@ -223,7 +224,7 @@ track([padpos(R3, 2), padpos(D4, 1)], "LED5", 0.4)
 # ======================= TEST-BENCH LEDS (Peter, 2026-12-07) =======================
 # A small red 0603 LED in parallel with each case-LED header (D2-D4), sharing its series resistor,
 # so the rails show on the bench without the case LEDs plugged in. With a case LED plugged in the
-# two share the ~10 mA; without one the onboard LED takes all of it (0603 red: 30 mA max). No
+# two share the current; without one the onboard LED takes all of it (0603 red: 30 mA max). No
 # extra resistors and no vias: each LED joins its header's two pins directly.
 LED_FP = ("LED_SMD", "LED_0603_1608Metric")
 def bench_led(dref, hdr, x, y, rot, lnet, gnd):
@@ -234,11 +235,11 @@ def bench_led(dref, hdr, x, y, rot, lnet, gnd):
     track([padpos(d, 1), padpos(hdr, 2)], gnd, 0.4)
     return d
 bench_led("D5", D2, 8.1, 46.0, 90, "LED54", "GND54")    # right of D2, anode up towards pin 1
-text("D5", 8.1, 43.6, 1.0)
-bench_led("D6", D3, 55.8, 43.9, 180, "LED12", "GND")    # above D3 (pins side by side)
-text("D6", 58.6, 43.9, 1.0)
-bench_led("D7", D4, 38.0, 46.4, 90, "LED5", "GND")      # right of D4, in the gap between the pours
-text("D7", 38.2, 43.6, 1.0)
+text("D5", 8.1, 43.3, 1.0); text("+", 9.8, 45.2, 0.85, bold=True)
+bench_led("D6", D3, 55.8, 43.9, 180, "LED12", "GND")    # above D3 (pins side by side, anode left)
+text("D6", 59.0, 43.9, 1.0); text("+", 53.7, 43.9, 0.85, bold=True)
+bench_led("D7", D4, 38.0, 46.4, 90, "LED5", "GND")      # right of D4, anode up towards pin 1
+text("D7", 38.2, 43.6, 1.0); text("+", 39.7, 45.6, 0.85, bold=True)
 
 # ======================= ZONES =======================
 e = 0.6
@@ -251,10 +252,10 @@ zone("+5V", pcbnew.F_Cu, [(e, e), (XB, e), (XB, 40.0), (37.2, 40.0), (37.2, H - 
                          (X54 + 1.5, Y54 - 1.5), (e, Y54 - 1.5)])
 zone("+12V", pcbnew.F_Cu, [(XB + 1.5, e), (W - e, e), (W - e, Fy + 3.0), (38.7, Fy + 3.0), (38.7, 41.5),
                           (XB + 1.5, 41.5)])
-# bottom: GND54 under the 54 V block, GND everywhere else (1.5 mm gap)
+# bottom: GND54 under the 54 V block, GND everywhere else (1.5 mm gap; no bottom-left peninsula under GND54)
 zone("GND54", pcbnew.B_Cu, [(e, Y54), (X54, Y54), (X54, 71.5), (e, 71.5)], clearance=0.6)
-zone("GND", pcbnew.B_Cu, [(e, e), (W - e, e), (W - e, H - e), (e, H - e), (e, 73.0), (X54 + 1.5, 73.0), (X54 + 1.5, Y54 - 1.5),
-                         (e, Y54 - 1.5)], clearance=0.6)
+zone("GND", pcbnew.B_Cu, [(e, e), (W - e, e), (W - e, H - e), (X54 + 1.5, H - e),
+                         (X54 + 1.5, Y54 - 1.5), (e, Y54 - 1.5)], clearance=0.6)
 # rev C (viability review R-m6): 0.6 mm pour-to-pad clearance on the bottom (IPC-2221 B2 for 54 V, uncoated)
 
 # thermal relief on through-hole pads (easier hand soldering on 2 oz copper); SMD pads stay solid.
@@ -268,9 +269,9 @@ for z in b.Zones():
     z.SetThermalReliefSpokeWidth(MM(1.0))
 # rev C (viability review R-m3): pads next to a pour edge get only 2 spokes. The input and Pololu power
 # pads (up to ~8.3 A each) get 1.8 mm spokes, so 2 spokes still carry it and the relief stays.
-for fp_, pads in ((J1, None), (J10, None), (U2, [i + 1 for i, p in enumerate(POL) if p[4] >= 1.6])):
+for fp_, padnums in ((J1, None), (J10, None), (U2, [i + 1 for i, p in enumerate(POL) if p[4] >= 1.6])):
     for pad in fp_.Pads():
-        if pads is None or int(pad.GetNumber()) in pads:
+        if padnums is None or int(pad.GetNumber()) in padnums:
             pad.SetLocalThermalSpokeWidthOverride(MM(1.8))
 
 # copper keep-out rings around the mounting holes: 9 mm dia (screw head / washer)
@@ -279,6 +280,9 @@ for (hx, hy) in ((4, 4), (W - 4, 4), (4, H - 4.5), (W - 4, H - 4.5)):
 
 # ======================= SILKSCREEN =======================
 B = pcbnew.B_SilkS
+# J9 non-PC pinout also on back silkscreen
+text("+5V  GND  GND  +5V", MX + 7.62, MY + 3.2, 0.9, layer=B, bold=True)
+text("5V AUX (NON-PC)", MX + 7.62, MY - 2.8, 0.9, layer=B, bold=True)
 # terminal labels go in the strip just behind the blocks (bodies hide anything under them)
 for ref, x in JX.items():
     ly = JY - 6.2
@@ -289,25 +293,24 @@ for ref, x in JX.items():
 for ref, y in LY.items():
     lx = LX + 6.0
     text("+", lx, y, 0.9, bold=True); text("-", lx, y + 5.08, 0.9, bold=True)
-    # inside the block outline, beside the screw pads (Peter, 2026-12-05: 1.0 mm, inside the part)
-    text(JSHORT[ref], LX + 3.4, y + 2.54, 1.0, rot=90, bold=True)
+    # outside the block outline (x = 12.8) so labels remain visible after soldering
+    text(JSHORT[ref], lx + 1.8, y + 2.54, 0.9, rot=90, bold=True)
     text("+", lx, y, 1.0, layer=B, bold=True); text("-", lx, y + 5.08, 1.0, layer=B, bold=True)
     text(JVAL[ref], lx + 1.6, y + 2.54, 0.9, rot=90, layer=B, bold=True)
-for conn, labs, dx in ((J1, ("+54V", "+54V", "+54V", "GND", "GND", "GND"), 5.9),
-                       (J10, ("+12V", "+12V", "+12V", "GND", "GND", "GND"), -4.2)):
-    for i, lab in enumerate(labs):
-        q = padpos(conn, i + 1); text(lab, q[0] + dx, q[1], 0.8)
-text("54V IN", 15.0, 25.2, 1.1, rot=90, bold=True)
-text("from LOP-300-54", 16.6, 25.2, 0.8, rot=90)
-text("12V IN", 76.6, 33.0, 0.9, bold=True)
+for i, lab in enumerate(("+54V", "+54V", "+54V", "GND54", "GND54", "GND54")):
+    q = padpos(J1, i + 1); text(lab, q[0] + 6.1, q[1], 0.8)
+text("54V IN", 15.3, 25.2, 1.1, rot=90, bold=True)
+text("from LOP-300-54", 16.9, 25.2, 0.8, rot=90)
+text("12V IN", 76.6, 32.3, 0.9, bold=True)
+text("1-3:+ 4-6:G", 76.6, 33.7, 0.8)
 text("LOP-300-12", 66.0, 36.1, 0.8)
 
 refat(R1, 10.6, 40.5, 90); refat(D2, 6.6, 46.0, 90)
-text("+", 2.6, 44.6, 1.0, bold=True); text("54V", 2.4, 47.4, 0.8, rot=90)
+text("+", 2.1, 44.6, 1.0, bold=True); text("54V", 2.1, 47.6, 0.8, rot=90)
 refat(R2, 50.0, 45.1); refat(D3, 55.8, 49.4)
-text("+", 54.5, 45.1, 1.0, bold=True); text("12V", 61.0, 47.0, 0.8)
-refat(R3, 37.5, 40.5, 90); refat(D4, 39.6, 46.4, 90)   # right of D7, which sits beside the header
-text("+", 33.6, 45.1, 1.0, bold=True); text("5V", 33.0, 48.2, 0.8, rot=90)
+text("+", 54.5, 45.4, 1.0, bold=True); text("12V", 61.0, 47.0, 0.8)
+refat(R3, 37.5, 40.5, 90); refat(D4, 39.9, 47.8, 90)   # clear of D7 and its '+' mark
+text("+", 33.1, 45.1, 1.0, bold=True); text("5V", 33.0, 48.2, 0.8, rot=90)
 for ref in ("F2", "F3"):
     text("2.5A", FX54[ref], Ft + 5.8, 1.0, rot=90); refat(F[ref], FX54[ref], Ft + 16.5, 90, 1.0)
 for ref, jref in (("F4", "J4"), ("F5", "J5"), ("F6", "J6"), ("F7", "J7")):
@@ -337,14 +340,15 @@ for i, (netname, x, y, lab, ldx) in enumerate((
 # ======================= ID + URL =======================
 URL = "github.com/Gultak/homelab-power-supply"
 REV = "rev C 2026-12"
-# top: three columns between the 54V input labels and the copper split (x 22-29.5, y 13-40)
-text("RACK POWER BOARD " + REV.rsplit(" ", 1)[0], 27.7, 26.4, 1.0, rot=90, bold=True)   # date on the back only
-text(URL.split("/", 2)[2], 26.0, 26.4, 1.0, rot=90)        # homelab-power-supply
-text("/".join(URL.split("/")[:2]) + "/", 24.4, 26.4, 1.0, rot=90)   # github.com/Gultak/
+# top: three columns between the 54V input labels and the copper split (x 22-29.5, y 15-40)
+text("RACK POWER BOARD " + REV, 27.7, 27.8, 0.85, rot=90, bold=True)
+text(URL.split("/", 2)[2], 26.0, 27.8, 1.0, rot=90)        # homelab-power-supply
+text("/".join(URL.split("/")[:2]) + "/", 24.4, 27.8, 1.0, rot=90)   # github.com/Gultak/
 text(REV, 51.0, TY + 8.6, 1.0, layer=B, bold=True)
 text(URL, 51.0, TY + 10.4, 0.9, layer=B)
 
-# ======================= FAB RULES =======================
+# ======================= TEARDROPS + FAB RULES =======================
+k.enable_teardrops()
 # JLCPCB rules from labtroll/KiCad-DesignRules + 2 oz outer copper (0.2 mm track/space) into the .kicad_dru,
 # plus this board's own 0.3 mm copper clearance (54 V; the fab rules alone would allow 0.127 mm track to track)
 dru.write(os.path.join(HERE, "rack-power-board.kicad_dru"), FAB, OZ, extra="""
