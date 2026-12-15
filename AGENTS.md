@@ -78,4 +78,4 @@ Rack power distribution board (54 V / 12 V / 5 V) for a 3D-printed 1U 10" rack c
 
 ## Open Technical Items
 - [ ] Verify Pololu `D24V90F5` physical pin labels against board VIN/VOUT silkscreen and confirm solid wire gauge for large holes.
-- [ ] Measure Powerpole PP15 mating depth and test-print the panel-mount pocket (~16 × 8 mm + ~0.2 mm clearance, ~10 mm protrusion, M3 retainer plate).
+- [x] Measure Powerpole PP15 mating depth and test-print the panel-mount pocket (verified Dec 15).
