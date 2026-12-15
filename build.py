@@ -347,7 +347,14 @@ text("/".join(URL.split("/")[:2]) + "/", 24.4, 27.8, 1.0, rot=90)   # github.com
 text(REV, 51.0, TY + 8.6, 1.0, layer=B, bold=True)
 text(URL, 51.0, TY + 10.4, 0.9, layer=B)
 
-# ======================= TEARDROPS + FAB RULES =======================
+# ======================= 3D MODELS + TEARDROPS + FAB RULES =======================
+_M3D = "${KIPRJMOD}/tools/agent-tools/models3d"
+k.set_model(J1,  f"{_M3D}/JST_VH_B6P-VH_1x06_P3.96mm_Vertical.wrl")
+k.set_model(J10, f"{_M3D}/JST_VH_B6P-VH_1x06_P3.96mm_Vertical.wrl")
+k.set_model(J9,  f"{_M3D}/Molex_8981_1x04_P5.08mm_Horizontal.wrl",
+            offset=(OX + MX + 7.62, -(OY + MY), 0.0))
+k.set_model(U2,  f"{_M3D}/Pololu_D24V90F5_headers.wrl",
+            offset=(OX + pcx, -(OY + pcy), 0.0))
 k.enable_teardrops()
 # JLCPCB rules from labtroll/KiCad-DesignRules + 2 oz outer copper (0.2 mm track/space) into the .kicad_dru,
 # plus this board's own 0.3 mm copper clearance (54 V; the fab rules alone would allow 0.127 mm track to track)
