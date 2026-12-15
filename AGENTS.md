@@ -42,7 +42,7 @@ Rack power distribution board (54 V / 12 V / 5 V) for a 3D-printed 1U 10" rack c
   - Mounted flat via 2× 4-pin 0.1" headers (`u = 6.35, 8.89` live; `11.43, 13.97` GND; `v = 5.08, 35.52`) + solid wire links through the four large holes (2.8 mm pad / 1.6 mm drill, `u = 7.62` VIN/VOUT, `u = 12.70` GND, `v = 2.54 / 38.06`). No M2 standoffs. Maintain 2.5–5 mm air gap under the module.
   - Orientation: `VOUT` end left; `FB/PG/EN` pin column toward front (output) edge; `GND` is the large hole on the column side.
 - **Status LEDs (~10 mA each):** External Lumex `SSI-LXMP059ID` on 2.54 mm Dupont headers `D2–D4` with on-board series resistors:
-  - `R1` 5.1 kΩ 2512 1 W (`13-RC2512FK-075K1LCT-ND`, 0.53 W) at `(5.5, 40.5)` / `D2` `(4.5, 44.6)`
+  - `R1` 10 kΩ 2512 1 W (`541-10.0KAFCT-ND` / `CRCW251210K0FKEG`, 0.27 W) at `(5.5, 40.5)` / `D2` `(4.5, 44.6)`
   - `R2` 1 kΩ 1206 at `(50, 47)` / `D3` `(54.5, 47)`
   - `R3` 300 Ω 1206 at `(35.3, 40.5)` / `D4` `(35.3, 45.1)`
   - **Test-bench LEDs `D5–D7`:** Red 0603 Kingbright `APT1608EC` (GaAsP/GaP, 2.0/2.5 V matching Lumex case LEDs) wired straight across `D2/D3/D4` header pins (`TEST-BENCH LEDS` in `build.py`), sharing `R1–R3` (no extra resistors/vias; only `R1–R3` and `D5–D7` are SMD).

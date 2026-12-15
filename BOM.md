@@ -33,7 +33,7 @@ including VAT, as checked in November 2026.
 | 🛒 | (F4–F8 fuses) | 8 | ATM fuse, 5 A, 32 V (5 + 3 spare) | Littelfuse | 0297005.WXNV | [F989-ND](https://www.digikey.ie/en/products/detail/littelfuse-inc/0297005-WXNV/146583) | 2.62 |
 | 🏠 | (optional fuses) | 5 | ATM fuse, 3 A, 32 V | Littelfuse | 0297003.WXNV | | |
 | 🛒 | C5, C6 | 2 | 470 µF 25 V aluminium polymer, Ø8 mm, 3.5 mm pitch, 11.5 mm tall | Chemi-Con | APSW250ELL471MHB5S | [565-APSW250ELL471MHB5S-ND](https://www.digikey.ie/en/products/detail/chemi-con/APSW250ELL471MHB5S/24367466) | 5.14 |
-| 🛒 | R1 | 2 | 10 kΩ 1 %, 2512, 1 W (0.27 W @ 54 V, cool in 1U case; 1 + 1 spare) | Yageo | RC2512FK-0710KL | [YAG3388CT-ND](https://www.digikey.ie/en/products/detail/yageo/RC2512FK-0710KL/5921809) | 0.60 |
+| 🛒 | R1 | 2 | 10 kΩ 1 %, 2512, 1 W (0.27 W @ 54 V, cool in 1U case; 1 + 1 spare) | Vishay Dale | CRCW251210K0FKEG | [541-10.0KAFCT-ND](https://www.digikey.ie/en/products/detail/vishay-dale/CRCW251210K0FKEG/1173663) | 0.60 |
 | 🛒 | R2 | 1 | 1 kΩ 1 %, 1206 | Yageo | RC1206FR-071KL | [311-1.00KFRCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC1206FR-071KL/728387) | 0.11 |
 | 🛒 | R3 | 1 | 300 Ω 1 %, 1206 | Yageo | RC1206FR-07300RL | [311-300FRCT-ND](https://www.digikey.ie/en/products/detail/yageo/RC1206FR-07300RL/728804) | 0.11 |
 | 🛒 | D5–D7 | 5 | LED red 0603, high-efficiency red GaAsP/GaP like the case LEDs (3 + 2 spare): test-bench LEDs across D2–D4 | Kingbright | APT1608EC | [754-1117-1-ND](https://www.digikey.ie/en/products/detail/kingbright/APT1608EC/1747515) | 1.05 |
