@@ -4,6 +4,12 @@ Power distribution board for a 3D-printed 1U 10" rack case with **two** Mean Wel
 a LOP-300-54 for 54 V and a **LOP-200-12 or LOP-300-12** for 12 V. There is no DC-DC brick;
 5 V comes from a Pololu D24V90F5 step-down module fed from the 12 V supply.
 
+| 3D Top | 3D Bottom |
+|---|---|
+| ![3D top view](docs/3d_top.png) | ![3D bottom view](docs/3d_bottom.png) |
+| **Top copper & silkscreen** | **Bottom copper & silkscreen** |
+| ![Top copper and silkscreen](docs/top.png) | ![Bottom copper and silkscreen](docs/bottom.png) |
+
 | Output | Connector | Protection | Rating |
 |---|---|---|---|
 | 54 V IN | J1 (6-pin JST VH, left edge, top end) | — (LOP-300-54's own protection) | from LOP-300-54 |
