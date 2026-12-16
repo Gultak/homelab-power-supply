@@ -76,9 +76,6 @@ a LOP-300-54 for 54 V and a **LOP-200-12 or LOP-300-12** for 12 V. There is no D
   housing on it is about 14 mm tall, a mated VH input plug about 17 mm, and the screw
   terminals about 10 mm.
 
-![top](docs/top.png)
-![bottom (mirrored)](docs/bottom.png)
-
 ## Mounting holes
 
 Coordinates are in mm from the board's **top-left corner**, as seen from the component
@@ -135,7 +132,7 @@ For part numbers, order status and DigiKey Ireland part numbers and prices, see 
 * `rack-power-board.kicad_dru`: custom DRC rules (JLCPCB 2 oz, from labtroll/KiCad-DesignRules), written by `build.py`.
 * `rack-power-board-gerbers.zip`: gerbers and drill files. Upload as-is to JLCPCB/PCBWay
   and pick 2 oz copper.
-* `docs/`: top and bottom renders, a top assembly PDF and the DRC report. The report has 0
+* `docs/`: 2D top/bottom copper renders (`top.png`, `bottom.png`), 3D renders (`3d_top.png`, `3d_bottom.png`), a top assembly PDF and the DRC report. The report has 0
   electrical violations and 0 unconnected items; the remaining entries are silkscreen
   overlaps and "library not configured" notices from generating the board by script.
 * `build.py` / `post.py`: the generator scripts (KiCad 9 `pcbnew` Python). Run
