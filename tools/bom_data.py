@@ -34,7 +34,7 @@ PARTS = [
  ('🏠', '(U2 links)', '~10 cm', "Solid copper wire, as thick as fits the Pololu's large holes", 'generic', 'e.g. 1.5 mm² solid', '', '', None, None),
  ('🏠', '—', '4', 'M3 heat-set insert', 'generic', 'M3 × 5.7 mm, OD 4.6 mm', '', '', None, None),
  ('🏠', '—', '4', 'M3 screw, pan head', 'generic', 'ISO 7045 M3 × 8', '', '', None, None),
- ('🛒', '—', '14+', 'Wire ferrule, 1.0 mm² × 8 mm, red (DIN 46228-4)', 'Phoenix Contact', '3200030 (AI 1-8 RD)', '277-2188-ND', 'https://www.digikey.ie/en/products/detail/phoenix-contact/3200030/349907', 2.76, (14, 'Ferrules 1.0mm2')),
+ ('🛒', '—', '14+', 'Wire ferrule, 1.5 mm² (16 AWG) × 8 mm, black (DIN 46228-4)', 'Phoenix Contact', '3200043 (AI 1,5-8 BK)', '277-2190-ND', 'https://www.digikey.ie/en/products/detail/phoenix-contact/3200043/349908', 2.24, (14, 'Ferrules 1.5mm2')),
  ('🏠', '—', '~2 m', 'Wire AWG 16 (1.3 mm²): J1/J10 input cables from the PSUs; SVH-41T-P1.1 crimps take AWG 20–16 only, not 1.5 mm²', 'generic', 'AWG 16 silicone (or H05V-K 1.0 mm²)', '', '', None, None),
- ('🏠', '—', 'as needed', 'Wire 1 mm² (AWG 18), red + black: output leads (12 V, 5 V) and 54 V Powerpole leads', 'generic', 'H05V-K 1.0 mm² or AWG 18 silicone', '', '', None, None),
+ ('🏠', '—', 'as needed', 'Wire AWG 16 (1.3 mm²), red + black: output leads (12 V, 5 V) and 54 V Powerpole leads', 'generic', 'AWG 16 silicone', '', '', None, None),
 ]
