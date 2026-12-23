@@ -6,8 +6,8 @@ Rack power distribution board (54 V / 12 V / 5 V) for a 3D-printed 1U 10" rack c
 - Root: KiCad 9 board (`rack-power-board.kicad_pcb`, `.kicad_pro`, `.kicad_dru`), gerbers zip, `README.md`, `BOM.md`, `digikey-bom.csv`.
 - `build.py` / `post.py`: generates the PCB via `pcbnew` and fills zones + runs JLCPCB DRC.
 - `tools/bom_data.py` & `tools/gen_bom.py`: source parts list and generator for `BOM.md` and `digikey-bom.csv` (never edit `BOM.md` or the CSV by hand).
-- `tools/export.sh`: renders fixed-name `docs/top.png`, `docs/bottom.png`, `docs/3d_top.png`, `docs/3d_bottom.png`, assembly PDF, and gerbers zip.
-- `tools/agent-tools/`: git submodule (`Gultak/agent-tools`) providing `pcbtools/{boardkit,post,export,render,boardsig,dru}.py`, `models3d/`, and `bom/bomgen.py`.
+- `tools/export.sh`: renders fixed-name `docs/top.png`, `docs/bottom.png`, `docs/3d_top.png`, `docs/3d_bottom.png`, 3D model `docs/rack-power-board.glb`, assembly PDF, and gerbers zip.
+- `tools/agent-tools/`: git submodule (`Gultak/agent-tools`) providing `pcbtools/{boardkit,post,export,render,pcb2glb,boardsig,dru}.py`, `models3d/`, and `bom/bomgen.py`.
 
 ## Environment & Build Workflow
 - Always invoke **`/usr/bin/python3`** (system Python, where `pcbnew` lives — not pyenv/venv).
@@ -16,7 +16,7 @@ Rack power distribution board (54 V / 12 V / 5 V) for a 3D-printed 1U 10" rack c
   ```bash
   /usr/bin/python3 build.py          # writes rack-power-board.kicad_pcb (no zone fill)
   /usr/bin/python3 post.py           # fills zones + JLCPCB DRC -> docs/drc-report.txt
-  bash tools/export.sh               # renders docs/{top,bottom,3d_top,3d_bottom}.png, PDF, gerbers zip
+  bash tools/export.sh               # renders docs/{top,bottom,3d_top,3d_bottom}.png, docs/rack-power-board.glb, PDF, gerbers zip
   /usr/bin/python3 tools/gen_bom.py  # regenerates BOM.md + digikey-bom.csv from tools/bom_data.py
   ```
 - **DRC target:** 0 electrical violations, 0 unconnected. Remaining acceptable notices are library footprint silkscreen overlaps/edge notices and TP1–TP5 silk circles (0.14 mm vs 0.15 mm rule; library footprints are kept unmodified).
