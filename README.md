@@ -6,11 +6,11 @@ a LOP-300-54 for 54 V and a **LOP-200-12 or LOP-300-12** for 12 V. There is no D
 
 | 3D Top | 3D Bottom |
 |---|---|
-| ![3D top view](docs/3d_top.png) | ![3D bottom view](docs/3d_bottom.png) |
+| [![3D top view](docs/3d_top.png)](https://gultak.github.io/homelab-power-supply/) | [![3D bottom view](docs/3d_bottom.png)](https://gultak.github.io/homelab-power-supply/?view=bottom) |
 | **Top copper & silkscreen** | **Bottom copper & silkscreen** |
 | ![Top copper and silkscreen](docs/top.png) | ![Bottom copper and silkscreen](docs/bottom.png) |
 
-3D model (glTF binary): **[`docs/rack-power-board.glb`](docs/rack-power-board.glb)**
+Interactive 3D viewer: **[Open in browser](https://gultak.github.io/homelab-power-supply/)** · Download: [`docs/rack-power-board.glb`](docs/rack-power-board.glb)
 
 | Output | Connector | Protection | Rating |
 |---|---|---|---|
@@ -134,7 +134,7 @@ For part numbers, order status and DigiKey Ireland part numbers and prices, see 
 * `rack-power-board.kicad_dru`: custom DRC rules (JLCPCB 2 oz, from labtroll/KiCad-DesignRules), written by `build.py`.
 * `rack-power-board-gerbers.zip`: gerbers and drill files. Upload as-is to JLCPCB/PCBWay
   and pick 2 oz copper.
-* `docs/`: 2D top/bottom copper renders (`top.png`, `bottom.png`), 3D renders (`3d_top.png`, `3d_bottom.png`), 3D model ([`rack-power-board.glb`](docs/rack-power-board.glb)), a top assembly PDF and the DRC report. The report has 0
+* `docs/`: 2D top/bottom copper renders (`top.png`, `bottom.png`), 3D renders (`3d_top.png`, `3d_bottom.png`), 3D model ([`rack-power-board.glb`](docs/rack-power-board.glb)), interactive GitHub Pages 3D viewer (`index.html`), a top assembly PDF and the DRC report. The report has 0
   electrical violations and 0 unconnected items; the remaining entries are silkscreen
   overlaps and "library not configured" notices from generating the board by script.
 * `build.py` / `post.py`: the generator scripts (KiCad 9 `pcbnew` Python). Run

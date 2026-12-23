@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rack Power Board — 3D Viewer</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-grad: radial-gradient(circle at 50% 42%, #1c2433 0%, #0d1117 75%);
+      --panel: rgba(22, 27, 34, 0.86);
+      --border: rgba(240, 246, 252, 0.14);
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --btn-hover: rgba(240, 246, 252, 0.1);
+    }
+    body.light {
+      --bg: #e6ebf2;
+      --bg-grad: radial-gradient(circle at 50% 42%, #f5f7fb 0%, #d3dbe8 80%);
+      --panel: rgba(255, 255, 255, 0.88);
+      --border: rgba(31, 35, 40, 0.15);
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --btn-hover: rgba(31, 35, 40, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-grad);
+      --poster-color: transparent;
+      --progress-bar-color: var(--accent);
+      --progress-bar-height: 3px;
+    }
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .card {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .actions {
+      gap: 6px;
+      padding: 6px 8px;
+    }
+    a.btn, button.btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font: 500 12px/1 inherit;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    a.btn:hover, button.btn:hover {
+      background: var(--btn-hover);
+    }
+    button.btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .controls {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100% - 28px);
+      overflow-x: auto;
+      z-index: 10;
+      padding: 6px;
+      gap: 4px;
+    }
+    .sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+    .hint {
+      position: fixed;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      white-space: nowrap;
+      z-index: 9;
+    }
+    .hint.hidden { opacity: 0; }
+    @media (max-width: 600px) {
+      .meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="card">
+      <div>
+        <div class="title">Rack Power Board (Rev C)</div>
+        <div class="meta">83.2 × 80.0 mm · 2-layer 2 oz · 54 V / 12 V / 5 V</div>
+      </div>
+    </div>
+    <div class="card actions">
+      <a class="btn" href="rack-power-board.glb" download>Download .glb</a>
+      <a class="btn" href="https://github.com/Gultak/homelab-power-supply" target="_top">GitHub README</a>
+    </div>
+  </header>
+
+  <model-viewer
+    id="mv"
+    src="rack-power-board.glb"
+    poster="3d_top.png"
+    alt="Rack power distribution PCB 3D model"
+    camera-controls
+    touch-action="pan-y"
+    camera-orbit="-25deg 55deg 105%"
+    min-camera-orbit="auto auto 40%"
+    max-camera-orbit="auto auto 300%"
+    field-of-view="32deg"
+    shadow-intensity="0.7"
+    shadow-softness="0.8"
+    exposure="1.05"
+    environment-image="neutral"
+    interaction-prompt="none">
+  </model-viewer>
+
+  <div class="hint" id="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+
+  <nav class="card controls" aria-label="Camera presets">
+    <button class="btn active" data-view="iso">Iso</button>
+    <button class="btn" data-view="top">Top</button>
+    <button class="btn" data-view="bottom">Bottom</button>
+    <button class="btn" data-view="front">Front</button>
+    <button class="btn" data-view="rear">Rear</button>
+    <span class="sep"></span>
+    <button class="btn" id="btn-spin">Rotate</button>
+    <button class="btn" id="btn-theme">Light</button>
+  </nav>
+
+  <script>
+    const VIEWS = {
+      iso:    "-25deg 55deg 105%",
+      top:    "0deg 0.1deg 110%",
+      bottom: "180deg 179.9deg 110%",
+      front:  "0deg 78deg 110%",
+      rear:   "180deg 78deg 110%",
+    };
+    const mv = document.getElementById("mv");
+    const hint = document.getElementById("hint");
+    const viewBtns = [...document.querySelectorAll("[data-view]")];
+
+    function setView(name) {
+      if (!VIEWS[name]) return;
+      mv.cameraTarget = "auto auto auto";
+      mv.cameraOrbit = VIEWS[name];
+      viewBtns.forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    }
+
+    viewBtns.forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
+
+    const btnSpin = document.getElementById("btn-spin");
+    btnSpin.addEventListener("click", () => {
+      const on = !mv.hasAttribute("auto-rotate");
+      mv.toggleAttribute("auto-rotate", on);
+      btnSpin.classList.toggle("active", on);
+    });
+
+    const btnTheme = document.getElementById("btn-theme");
+    btnTheme.addEventListener("click", () => {
+      const light = document.body.classList.toggle("light");
+      btnTheme.textContent = light ? "Dark" : "Light";
+    });
+
+    mv.addEventListener("pointerdown", () => hint.classList.add("hidden"), { once: true });
+
+    const params = new URLSearchParams(location.search);
+    const initialView = (params.get("view") || location.hash.slice(1)).toLowerCase();
+    if (VIEWS[initialView]) setView(initialView);
+  </script>
+</body>
+</html>
